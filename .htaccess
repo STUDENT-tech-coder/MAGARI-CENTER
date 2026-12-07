@@ -1,0 +1,36 @@
+# Hide Apache version and server info from attackers
+ServerSignature Off
+
+# Prevent directory listing (stops hackers seeing your file structure)
+Options -Indexes
+
+# Block access to sensitive files directly
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|env)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# Block access to includes and config folders directly
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to includes folder
+    RewriteRule ^includes/ - [F,L]
+
+    # Block direct access to api folder from outside
+    # (allow only local requests)
+    # RewriteCond %{REMOTE_ADDR} !^127\.0\.0\.1$
+    # RewriteRule ^api/ - [F,L]
+</IfModule>
+
+# Set security headers
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Enable XSS protection in older browsers
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>

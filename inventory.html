@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse all vehicles for sale at Magari Center Eldoret. SUVs, sedans, pickups and more at competitive prices.">
+    <meta name="keywords" content="cars for sale Eldoret, used cars Kenya, Toyota Harrier, Land Cruiser, car dealership Eldoret">
+    <meta name="author" content="Magari Center Eldoret">
+
+    <meta property="og:title" content="Magari Center Eldoret — Quality Vehicles">
+    <meta property="og:description" content="Kenya's trusted dealership for quality new and used vehicles in Eldoret.">
+    <meta property="og:image" content="images/magaricenter.jpeg">
+    <meta property="og:type" content="website">
+
+    <title>All Vehicles - Magari Center</title>
+
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="Magari Center Logo">
+            MAGARI CENTER
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="inventory.html">Vehicles</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="finance.html">Finance</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <section class="Vehicles inventory-page">
+        <h2>All Vehicles for Sale</h2>
+        <p class="inventory-subtitle">Browse our carefully curated inventory of quality vehicles</p>
+
+        <div class="search-bar-wrap">
+            <form class="search-bar" id="search-form" onsubmit="return false;">
+                <input type="text" id="search-text" placeholder="Search by name, e.g. Harrier, Prado...">
+                <select id="filter-body">
+                    <option value="">Body Type</option>
+                    <option>SUV</option>
+                    <option>Sedan</option>
+                    <option>Pickup</option>
+                    <option>Hatchback</option>
+                    <option>Van</option>
+                </select>
+                <select id="filter-fuel">
+                    <option value="">Fuel</option>
+                    <option>Petrol</option>
+                    <option>Diesel</option>
+                    <option>Hybrid</option>
+                </select>
+                <select id="filter-price">
+                    <option value="">Max Price</option>
+                    <option value="1000000">Up to 1M</option>
+                    <option value="2000000">Up to 2M</option>
+                    <option value="3000000">Up to 3M</option>
+                    <option value="5000000">Up to 5M</option>
+                    <option value="10000000">Up to 10M</option>
+                </select>
+                <button type="button" id="search-btn">🔍 Search</button>
+                <button type="button" id="search-clear">Clear</button>
+            </form>
+        </div>
+
+        <div class="car-grid" id="car-grid"></div>
+        <div class="pagination" id="pagination"></div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">MAGARI CENTER</div>
+                <p>Kenya's trusted dealership for quality new and used vehicles. Located in Eldoret, serving the wider Rift Valley region.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Vehicles</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="finance.html">Finance</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>Eldoret, Kenya</p>
+                <p>+254 793 547 661</p>
+                <p>+254 783 592 430</p>
+                <p>Chat on WhatsApp</p>
+            </div>
+            <div class="footer-col">
+                <h4>Working Hours</h4>
+                <p>Monday - Friday</p>
+                <p><strong>8:00 AM – 6:00 PM</strong></p>
+                <p>Saturday</p>
+                <p><strong>8:00 AM – 4:00 PM</strong></p>
+                <p>Sunday</p>
+                <p><strong>Closed</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Magari Center Eldoret.</p>
+        </div>
+    </footer>
+
+    <script>
+        fetch('api/track-visit.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'page=inventory'
+        });
+    </script>
+
+    <script src="js/cars.js"></script>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('nav-links');
+            const btn = document.getElementById('hamburger');
+            nav.classList.toggle('open');
+            btn.classList.toggle('open');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-links').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('open');
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            const nav = document.getElementById('nav-links');
+            const btn = document.getElementById('hamburger');
+            if (nav && nav.classList.contains('open')) {
+                if (!nav.contains(e.target) && !btn.contains(e.target)) {
+                    nav.classList.remove('open');
+                    btn.classList.remove('open');
+                }
+            }
+        });
+    </script>
+    <script src="js/user-nav.js"></script>
+</body>
+
+</html>

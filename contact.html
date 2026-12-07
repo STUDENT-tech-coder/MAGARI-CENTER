@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Magari Center Eldoret — Kenya's trusted dealership for quality new and used vehicles. Browse our inventory of SUVs, sedans and pickups.">
+    <meta name="keywords" content="cars for sale Eldoret, used cars Kenya, Toyota Harrier, Land Cruiser, car dealership Eldoret">
+    <meta name="author" content="Magari Center Eldoret">
+
+    <!-- Open Graph for WhatsApp/Facebook sharing -->
+    <meta property="og:title" content="Magari Center Eldoret — Quality Vehicles">
+    <meta property="og:description" content="Kenya's trusted dealership for quality new and used vehicles in Eldoret.">
+    <meta property="og:image" content="images/magaricenter.jpeg">
+    <meta property="og:type" content="website">
+
+    <title>Contact - Magari Center</title>
+
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="css/contact.css" as="style">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="Magari Center Logo">
+            MAGARI CENTER
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="inventory.html">Vehicles</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="finance.html">Finance</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    </nav>
+
+    <!-- Contact Info Cards -->
+    <section class="contact-cards">
+        <div class="contact-card">
+            <div class="contact-card-icon"></div>
+            <h3>Visit Us</h3>
+            <p>Magari Center Eldoret</p>
+            <p>Eldoret, Kenya</p>
+        </div>
+        <div class="contact-card">
+            <div class="contact-card-icon"></div>
+            <h3>Call Us</h3>
+            <a href="tel:+254793547661">+254 793 547 661</a>
+            <a href="tel:+254783592430">+254 783 592 430</a>
+        </div>
+        <div class="contact-card">
+            <div class="contact-card-icon"></div>
+            <h3>Email Us</h3>
+            <a href="mailto:info@magaricenter.co.ke">info@magaricenter.co.ke</a>
+        </div>
+        <div class="contact-card">
+            <div class="contact-card-icon"></div>
+            <h3>Working Hours</h3>
+            <p>Mon - Fri: 8:00 AM – 6:00 PM</p>
+            <p>Saturday: 8:00 AM – 4:00 PM</p>
+            <p>Sunday: Closed</p>
+        </div>
+    </section>
+
+    <!-- Map + Form -->
+    <section class="contact-main">
+
+        <!-- Google Map -->
+        <div class="contact-map">
+            <h2>Find Us on the Map</h2>
+            <div class="map-wrapper">
+                <iframe
+                    title="Magari Center Location map"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.748!2d35.2699!3d0.5143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMCczMS4yIk4gMzXCsDE2JzExLjYiRQ!5e0!3m2!1sen!2ske!4v1234567890"
+                    width="100%"
+                    height="400"
+                    style="border:0; border-radius:12px;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <!-- Social Media -->
+            <div class="social-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-btn facebook" target="_blank" rel="noopener noreferrer">
+                        Facebook
+                    </a>
+                    <a href="#" class="social-btn instagram" target="_blank" rel="noopener noreferrer">
+                        Instagram
+                    </a>
+                    <a href="#" class="social-btn tiktok" target="_blank" rel="noopener noreferrer">
+                        TikTok
+                    </a>
+                    <a href="https://wa.me/254793547661" class="social-btn whatsapp" target="_blank" rel="noopener noreferrer">
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Inquiry Form -->
+        <div class="contact-form-wrapper">
+            <h2>Message us</h2>
+            <p class="form-subtitle">Fill in the form below and we'll get back to you as soon as possible.</p>
+
+            <div class="contact-form">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="+254 700 000 000">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle of Interest</label>
+                    <input type="text" id="vehicle" placeholder="e.g. Toyota Harrier 2020">
+                </div>
+                <div class="form-group full-width">
+                    <label>Message *</label>
+                    <textarea id="message" rows="5" placeholder="Tell us what you're looking for..."></textarea>
+                </div>
+                <button class="form-submit-btn" onclick="sendInquiry()">
+                    📲 Send via WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">MAGARI CENTER</div>
+                <p>Kenya's trusted dealership for quality new and used vehicles. Located in Eldoret, serving the wider Rift Valley region.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Vehicles</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Finance</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>📍 Eldoret, Kenya</p>
+                <p>📞 +254 793 547 661</p>
+                <p>📞 +254 783 592 430</p>
+                <p>💬 Chat on WhatsApp</p>
+            </div>
+            <div class="footer-col">
+                <h4>Business Hours</h4>
+                <p>Monday - Friday</p>
+                <p><strong>8:00 AM – 6:00 PM</strong></p>
+                <p>Saturday</p>
+                <p><strong>8:00 AM – 4:00 PM</strong></p>
+                <p>Sunday</p>
+                <p><strong>Closed</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Magari Center Eldoret.</p>
+        </div>
+    </footer>
+    <script>
+    fetch('api/track-visit.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'page=contact'
+    });
+</script>
+
+    <script>
+        function sendInquiry() {
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const vehicle = document.getElementById("vehicle").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !phone || !message) {
+                alert("Please fill in your name, phone number and message.");
+                return;
+            }
+
+            const text = `Hello Magari Center!%0A%0A` +
+                `Name: ${encodeURIComponent(name)}%0A` +
+                `Phone: ${encodeURIComponent(phone)}%0A` +
+                (vehicle ? `Vehicle Interest: ${encodeURIComponent(vehicle)}%0A` : "") +
+                `Message: ${encodeURIComponent(message)}`;
+
+            window.open(`https://wa.me/254793547661?text=${text}`, "_blank");
+        }
+    </script>
+   <script>
+    function toggleMenu() {
+        const nav = document.getElementById('nav-links');
+        const btn = document.getElementById('hamburger');
+        nav.classList.toggle('open');
+        btn.classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('nav-links').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('nav-links');
+        const btn = document.getElementById('hamburger');
+        if (nav && nav.classList.contains('open')) {
+            if (!nav.contains(e.target) && !btn.contains(e.target)) {
+                nav.classList.remove('open');
+                btn.classList.remove('open');
+            }
+        }
+    });
+</script>
+<script src="js/user-nav.js"></script>
+</body>
+
+</html>

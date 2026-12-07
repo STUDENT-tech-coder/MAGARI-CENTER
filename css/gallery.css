@@ -1,0 +1,250 @@
+/* ── GALLERY PAGE (flat, no gradients) ── */
+.gal-page {
+    background: #fff;
+    padding-bottom: 20px;
+}
+
+/* Shared width so everything lines up like the car grid */
+.gal-intro,
+.gal-why,
+.gal-box,
+.gal-visit,
+.gal-cta {
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Intro */
+.gal-intro {
+    padding: 50px 8% 10px;
+}
+.gal-intro h1 {
+    font-size: 26px;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+.gal-intro p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* Brand chips */
+.gal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.gal-chips a {
+    background: #eef0f3;
+    color: #1a1a2e;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+.gal-chips a:hover {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* Why section */
+.gal-why {
+    padding: 40px 8% 30px;
+}
+.gal-why h2 {
+    font-size: 20px;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+}
+.gal-why p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+.gal-why strong { color: #1a1a2e; }
+
+/* Photo box */
+.gal-box {
+    background: #f8f9fa;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    padding: 50px 16px 24px;
+    width: 84%;
+}
+.gal-box h2 {
+    text-align: center;
+    font-size: 24px;
+    text-transform: uppercase;
+    color: #111;
+    margin-bottom: 36px;
+    letter-spacing: 0.3px;
+}
+.gal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 0 0 8px;
+}
+.gal-item {
+    border: none;
+    padding: 0;
+    background: #ddd;
+    cursor: pointer;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    display: block;
+}
+.gal-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+.gal-item:hover img { transform: scale(1.05); }
+.gal-item:focus-visible { outline: 3px solid #d90429; outline-offset: 2px; }
+
+/* Visit strip */
+.gal-visit {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 8% 40px;
+}
+.gal-visit-item {
+    border-top: 3px solid #1a1a2e;
+    background: #f8f9fa;
+    padding: 20px 22px;
+}
+.gal-visit-item h3 {
+    font-size: 15px;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+.gal-visit-item p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* CTA */
+.gal-cta {
+    background: #1a1a2e;
+    color: #fff;
+    text-align: center;
+    padding: 50px 24px;
+    width: 84%;
+    margin-bottom: 30px;
+}
+.gal-cta h2 { font-size: 26px; margin-bottom: 8px; }
+.gal-cta p { color: #c5c8d4; font-size: 15px; margin-bottom: 24px; }
+.gal-cta-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.gal-btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.gal-btn.dark  { background: #d90429; color: #fff; }
+.gal-btn.dark:hover  { background: #b8021f; }
+.gal-btn.green { background: #25D366; color: #fff; }
+.gal-btn.green:hover { background: #1ebc59; }
+.gal-btn.light { background: transparent; color: #fff; border: 1px solid #fff; }
+.gal-btn.light:hover { background: #fff; color: #1a1a2e; }
+
+/* Lightbox */
+.gal-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.gal-lightbox.open { display: flex; }
+.gal-lightbox figure {
+    margin: 0;
+    text-align: center;
+    max-width: 90%;
+}
+.gal-lightbox img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+.gal-lightbox figcaption {
+    color: #fff;
+    font-size: 15px;
+    margin-top: 14px;
+}
+.gal-lb-close,
+.gal-lb-arrow {
+    position: absolute;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.gal-lb-close:hover,
+.gal-lb-arrow:hover { background: rgba(255,255,255,0.28); }
+.gal-lb-close {
+    top: 18px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+.gal-lb-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 32px;
+    line-height: 1;
+}
+.gal-lb-arrow.left  { left: 20px; }
+.gal-lb-arrow.right { right: 20px; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .gal-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+    .gal-intro { padding: 36px 5% 6px; }
+    .gal-intro h1 { font-size: 21px; }
+    .gal-why { padding: 30px 5% 20px; }
+    .gal-box { width: 100%; padding: 36px 12px 16px; }
+    .gal-box h2 { font-size: 19px; margin-bottom: 24px; }
+    .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gal-visit { grid-template-columns: 1fr; padding: 0 5% 30px; }
+    .gal-cta { width: 100%; padding: 40px 18px; }
+    .gal-cta h2 { font-size: 21px; }
+    .gal-lb-arrow { width: 40px; height: 40px; font-size: 26px; }
+    .gal-lb-arrow.left { left: 8px; }
+    .gal-lb-arrow.right { right: 8px; }
+}
+@media (max-width: 480px) {
+    .gal-btn { width: 100%; text-align: center; }
+}

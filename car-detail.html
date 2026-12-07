@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Magari Center Eldoret — Kenya's trusted dealership for quality new and used vehicles. Browse our inventory of SUVs, sedans and pickups.">
+    <meta name="keywords" content="cars for sale Eldoret, used cars Kenya, Toyota Harrier, Land Cruiser, car dealership Eldoret">
+    <meta name="author" content="Magari Center Eldoret">
+
+    <!-- Open Graph for WhatsApp/Facebook sharing -->
+    <meta property="og:title" content="Magari Center Eldoret — Quality Vehicles">
+    <meta property="og:description" content="Kenya's trusted dealership for quality new and used vehicles in Eldoret.">
+    <meta property="og:image" content="images/magaricenter.jpeg">
+    <meta property="og:type" content="website">
+
+    <title>Car Details - Magari Center</title>
+
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="Magari Center Logo">
+            MAGARI CENTER
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="inventory.html">Vehicles</a></li>
+            <li><a href="gallery.html">Services</a></li>
+            <li><a href="finance.html">Finance</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="inventory.html">Browse</a>
+        <span>/</span>
+        <span id="breadcrumb-name">Loading...</span>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="detail-wrapper">
+
+        <!-- LEFT COLUMN -->
+        <div class="detail-left-col">
+
+            <!-- Image Gallery -->
+            <div class="detail-img-box">
+                <div class="detail-main-img-wrapper">
+                    <button class="detail-arrow left" onclick="prevImage()">‹</button>
+                    <img id="detail-main-img" src="" alt="Car Image">
+                    <button class="detail-arrow right" onclick="nextImage()">›</button>
+                    <div class="detail-counter" id="detail-counter">1 / 1</div>
+                    <button class="fullscreen-btn" onclick="openFullscreen()" aria-label="View fullscreen">⛶</button>
+                </div>
+                <div id="detail-thumb-strip" class="detail-thumb-strip"></div>
+            </div>
+
+            <!-- Specs Grid -->
+            <div class="detail-specs-box">
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Year</span>
+                    <span class="dsi-value" id="dsi-year"></span>
+                </div>
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Mileage</span>
+                    <span class="dsi-value" id="dsi-mileage"></span>
+                </div>
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Fuel Type</span>
+                    <span class="dsi-value" id="dsi-fuel"></span>
+                </div>
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Transmission</span>
+                    <span class="dsi-value" id="dsi-transmission"></span>
+                </div>
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Engine</span>
+                    <span class="dsi-value" id="dsi-engine"></span>
+                </div>
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Condition</span>
+                    <span class="dsi-value" id="dsi-condition"></span>
+                </div>
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Body Type</span>
+                    <span class="dsi-value" id="dsi-body"></span>
+                </div>
+                <div class="detail-spec-item">
+                    <span class="dsi-icon"></span>
+                    <span class="dsi-label">Drive Type</span>
+                    <span class="dsi-value" id="dsi-drive"></span>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="detail-description-box">
+                <h3>Description</h3>
+                <p id="detail-description">This vehicle is in excellent condition and ready for immediate transfer. Contact us today to arrange a viewing or test drive at our Eldoret showroom.</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="detail-form-box">
+                <h3>WhatsApp us
+                </h3>
+                <div class="detail-contact-form">
+                    <div class="dcf-row">
+                        <div class="dcf-group">
+                            <label>Your Name</label>
+                            <input type="text" id="cf-name" placeholder="Enter your name">
+                        </div>
+                        <div class="dcf-group">
+                            <label>Your Email</label>
+                            <input type="email" id="cf-email" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="dcf-group">
+                        <label>Phone (optional)</label>
+                        <input type="tel" id="cf-phone" placeholder="+254 700 000 000">
+                    </div>
+                    <div class="dcf-group">
+                        <label>Message</label>
+                        <textarea id="cf-message" rows="4" placeholder="Hi, I'm interested in this vehicle. Is it still available?"></textarea>
+                    </div>
+                    <button class="dcf-submit" onclick="sendCarInquiry()">
+                         Send Inquiry
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN (Sticky) -->
+        <div class="detail-right-col">
+
+            <!-- Car Title + Price -->
+            <div class="detail-title-box">
+                <div class="detail-title-row">
+                    <h1 id="detail-name"></h1>
+                    <div class="detail-price" id="detail-price"></div>
+                </div>
+                <div class="detail-meta">
+                    <span id="detail-meta-body"></span>
+                    <span>·</span>
+                    <span id="detail-meta-condition"></span>
+                </div>
+            </div>
+
+            <!-- Seller Info -->
+            <div class="seller-box">
+                <div class="seller-avatar">MC</div>
+                <div class="seller-info">
+                    <strong>Magari Center</strong>
+                    <span> Eldoret, Kenya</span>
+                    <span> Mon-Sat: 8AM - 6PM</span>
+                </div>
+
+                <div class="seller-actions">
+                    <a id="book-drive-link" href="index.html#book-test-drive" class="seller-btn call">Book a Test Drive</a>
+                    <a href="tel:+254793547661" class="seller-btn call">
+                        Call 0793547661
+                    </a>
+                    <a id="seller-whatsapp" href="#" target="_blank" class="seller-btn whatsapp">
+                        WhatsApp 0793547661
+                    </a>
+                    <a href="contact.html" class="seller-btn email">
+                        Email ntoikageoffrey@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <!-- Safety Tips -->
+            <div class="safety-box">
+                <h4> Safety Tips</h4>
+                <ul>
+                    <li>Meet the seller in a public, well-lit place</li>
+                    <li>Inspect the vehicle thoroughly before paying</li>
+                    <li>Never send money before viewing the car</li>
+                    <li>Verify logbook and ownership documents</li>
+                    <li>Consider a professional pre-purchase inspection</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Viewer -->
+    <div id="detail-lightbox" class="lightbox-overlay">
+        <button class="lightbox-close" onclick="closeFullscreen()">✕</button>
+        <button class="detail-arrow left lightbox-arrow" onclick="lightboxPrev(event)">‹</button>
+        <img id="lightbox-detail-img" src="" alt="Car Image Fullscreen">
+        <button class="detail-arrow right lightbox-arrow" onclick="lightboxNext(event)">›</button>
+        <div class="lightbox-caption" id="lightbox-detail-counter"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">MAGARI CENTER</div>
+                <p>Kenya's trusted dealership for quality new and used vehicles. Located in Eldoret, serving the wider Rift Valley region.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Vehicles</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="finance.html">Finance</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p> Eldoret, Kenya</p>
+                <p> +254 793 547 661</p>
+                <p> +254 783 592 430</p>
+                <p> Chat on WhatsApp</p>
+            </div>
+            <div class="footer-col">
+                <h4>Business Hours</h4>
+                <p>Monday - Friday</p>
+                <p><strong>8:00 AM – 6:00 PM</strong></p>
+                <p>Saturday</p>
+                <p><strong>8:00 AM – 4:00 PM</strong></p>
+                <p>Sunday</p>
+                <p><strong>Closed</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Magari Center Eldoret.</p>
+        </div>
+    </footer>
+
+    <script src="js/cars.js"></script>
+    <script src="js/detail.js"></script>
+    <script>
+    function toggleMenu() {
+        const nav = document.getElementById('nav-links');
+        const btn = document.getElementById('hamburger');
+        nav.classList.toggle('open');
+        btn.classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('nav-links').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('nav-links');
+        const btn = document.getElementById('hamburger');
+        if (nav && nav.classList.contains('open')) {
+            if (!nav.contains(e.target) && !btn.contains(e.target)) {
+                nav.classList.remove('open');
+                btn.classList.remove('open');
+            }
+        }
+    });
+</script>
+<script src="js/user-nav.js"></script>
+</body>
+
+</html>

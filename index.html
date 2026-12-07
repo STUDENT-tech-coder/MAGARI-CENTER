@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Magari Center Eldoret — Kenya's trusted dealership for quality new and used vehicles. Browse our inventory of SUVs, sedans and pickups.">
+    <meta name="keywords" content="cars for sale Eldoret, used cars Kenya, Toyota Harrier, Land Cruiser, car dealership Eldoret">
+    <meta name="author" content="Magari Center Eldoret">
+
+    <meta property="og:title" content="Magari Center Eldoret — Quality Vehicles">
+    <meta property="og:description" content="Kenya's trusted dealership for quality new and used vehicles in Eldoret.">
+    <meta property="og:image" content="images/magaricenter.jpeg">
+    <meta property="og:type" content="website">
+
+    <title>Magari Center Eldoret</title>
+
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="Magari Center Logo">
+            MAGARI CENTER
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="inventory.html">Vehicles</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="finance.html">Finance</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section class="hero">
+        <div class="hero-carousel">
+            <div class="hero-slide active no-overlay">
+                <img src="images/magaricenter10.jpeg" alt="Magari Center showroom">
+            </div>
+            <div class="hero-slide no-overlay">
+                <img src="images/magaricenter9.jpeg" alt="Vehicles at Magari Center">
+            </div>
+            <div class="hero-slide no-overlay">
+                <img src="images/magaricenter10.jpeg" alt="Magari Center forecourt">
+            </div>
+        </div>
+        <div class="hero-dots">
+            <span class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></span>
+            <span class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></span>
+            <span class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></span>
+        </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section class="Vehicles">
+        <h2>Browse Vehicles for Sale</h2>
+
+        <div class="search-bar-wrap">
+            <form class="search-bar" id="search-form" onsubmit="return false;">
+                <input type="text" id="search-text" placeholder="Search by name, e.g. Harrier, Prado...">
+                <select id="filter-body">
+                <option value="">Body Type</option>
+                <option>SUV</option>
+                <option>Sedan</option>
+                <option>Pickup</option>
+                <option>Hatchback</option>
+                <option>Van</option>
+                <option>Coupe</option>
+                <option>Convertible</option>
+                </select>
+                <select id="filter-fuel">
+                <option value="">Fuel</option>
+                <option>Petrol</option>
+                <option>Diesel</option>
+                <option>Hybrid</option>
+                <option>Electric</option>
+                </select>
+                <select id="filter-price">
+                    <option value="">Max Price</option>
+                    <option value="1000000">Up to 1M</option>
+                    <option value="2000000">Up to 2M</option>
+                    <option value="3000000">Up to 3M</option>
+                    <option value="5000000">Up to 5M</option>
+                    <option value="10000000">Up to 10M</option>
+                </select>
+                <button type="button" id="search-btn">🔍 Search</button>
+                <button type="button" id="search-clear">Clear</button>
+            </form>
+        </div>
+
+        <div class="car-grid" id="car-grid"></div>
+        <div class="view-all">
+            <a href="inventory.html" class="view-all-btn">View All Vehicles →</a>
+        </div>
+    </section>
+    <!-- Recommended For You (logged-in users only) -->
+<section class="featured-section recommended-section" id="recommended-section" style="display:none;">
+    <div class="featured-inner">
+        <div class="featured-header">
+            <div class="featured-header-text">
+                <h2>Recommended For You</h2>
+                <p>Picked from the cars you've viewed and searched for</p>
+            </div>
+            <div class="featured-arrows">
+                <button class="featured-arrow-btn" id="recommended-prev" aria-label="Previous">&#8592;</button>
+                <button class="featured-arrow-btn" id="recommended-next" aria-label="Next">&#8594;</button>
+            </div>
+        </div>
+    </div>
+    <div class="featured-track-wrapper">
+        <div class="featured-track" id="recommended-track"></div>
+    </div>
+</section>
+
+    <!-- Featured Vehicles Carousel -->
+    <section class="featured-section" id="featured-section">
+        <div class="featured-inner">
+            <div class="featured-header">
+                <div class="featured-header-text">
+                    <h2>Featured Vehicles</h2>
+                    <p>Handpicked vehicles our team recommends this week</p>
+                </div>
+                <div class="featured-arrows">
+                    <button class="featured-arrow-btn" id="featured-prev" aria-label="Previous">&#8592;</button>
+                    <button class="featured-arrow-btn" id="featured-next" aria-label="Next">&#8594;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- This was missing: featured.js puts the cards inside featured-track -->
+        <div class="featured-track-wrapper">
+            <div class="featured-track" id="featured-track"></div>
+        </div>
+
+        <div class="featured-footer">
+            <a href="inventory.html">View All Vehicles &rarr;</a>
+        </div>
+    </section>
+<!-- Book a Test Drive -->
+<section class="td-section" id="book-test-drive">
+    <div class="td-wrap">
+        <div class="td-info">
+            <h2>Book a Test Drive</h2>
+            <p>Choose a car, pick a day and time, and we will confirm your slot by phone or WhatsApp.</p>
+            <ul class="td-points">
+                <li>Free, no obligation</li>
+                <li>Bring your driving licence</li>
+                <li>Open Mon–Fri 8 AM–6 PM, Sat 8 AM–4 PM</li>
+                <li>Closed on Sundays</li>
+            </ul>
+        </div>
+
+        <form class="td-form" id="td-form" novalidate>
+            <div class="td-msg" id="td-msg" role="alert"></div>
+
+            <!-- Honeypot: hidden from people -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="td-hp" aria-hidden="true">
+
+            <div class="td-row">
+                <div class="td-field">
+                    <label for="td-name">Full Name *</label>
+                    <input type="text" id="td-name" name="name" required placeholder="Your full name">
+                </div>
+                <div class="td-field">
+                    <label for="td-phone">Phone *</label>
+                    <input type="tel" id="td-phone" name="phone" required placeholder="+254 700 000 000">
+                </div>
+            </div>
+
+            <div class="td-field">
+                <label for="td-email">Email (optional)</label>
+                <input type="email" id="td-email" name="email" placeholder="your@email.com">
+            </div>
+
+            <div class="td-field">
+                <label for="td-car">Vehicle *</label>
+                <select id="td-car" name="car_id" required>
+                    <option value="">Loading vehicles...</option>
+                </select>
+            </div>
+
+            <div class="td-row">
+                <div class="td-field">
+                    <label for="td-date">Date *</label>
+                    <input type="date" id="td-date" name="date" required>
+                </div>
+                <div class="td-field">
+                    <label for="td-time">Time *</label>
+                    <select id="td-time" name="time" required disabled>
+                        <option value="">Choose a date first</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="td-field">
+                <label for="td-notes">Notes (optional)</label>
+                <textarea id="td-notes" name="notes" rows="3" maxlength="500" placeholder="Anything we should know?"></textarea>
+            </div>
+
+            <button type="submit" class="td-submit" id="td-submit">Book My Test Drive</button>
+        </form>
+    </div>
+</section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2>Quality Vehicles for Sale in Eldoret, Kenya – Magari Center</h2>
+
+            <div class="about-block">
+                <h3>Visit Our Eldoret Showroom</h3>
+                <p>Eldoret's premier vehicle dealership, Magari Center, offers one of the largest selections of quality new and used vehicles in the Rift Valley region. Browse our inventory online or visit us in person at our Eldoret showroom. We stock everything from affordable family saloons to premium SUVs and rugged 4x4s, all carefully inspected and verified before listing.</p>
+            </div>
+
+            <div class="about-block">
+                <h3>Nationwide Delivery Available</h3>
+                <p>While we are proudly based in Eldoret, we offer delivery of vehicles to Nairobi, Mombasa, Nakuru, Kisumu, Thika, and all major towns across Kenya. Our team coordinates logistics with full transparency on transportation costs so there are no hidden surprises.</p>
+            </div>
+
+            <div class="about-block">
+                <h3>Premium Brands from a Trusted Car Dealer in Kenya</h3>
+                <p><strong>Japanese Reliability:</strong> Toyota Land Cruiser, Toyota Harrier, Toyota Hilux, and Subaru are some of our most popular vehicles, built for Kenyan roads and trusted by thousands of drivers across the country.</p>
+                <p><strong>European Excellence:</strong> Mercedes-Benz, Audi, Porsche, and BMW are among our certified used cars for sale, each with verified service history and thorough inspection records.</p>
+            </div>
+
+            <div class="about-block">
+                <h3>Experience Quality You Can Trust</h3>
+                <h4>Trade-In Program Available</h4>
+                <p>Already own a vehicle? We offer competitive trade-in valuations for your current car. Our team handles all the paperwork and provides written appraisals valid for seven days. Whether you are upgrading to a larger SUV or switching to a more fuel-efficient model, we make the transition seamless and stress-free.</p>
+            </div>
+
+            <div class="about-block">
+                <h3>Why Eldoret Buyers Choose Magari Center</h3>
+                <p>We have built our reputation on three simple principles: <strong>honest pricing, quality vehicles, and outstanding customer service.</strong> Every car we sell carries our name and our guarantee. We do not just want to sell you a car — we want to earn your trust, your referrals, and your repeat business for years to come.</p>
+                <p>Browse our carefully curated inventory online, shortlist your favourite vehicles, and contact us via WhatsApp, phone, or email to arrange a viewing or test drive at a time that suits you. All cars are inspected, certified, and backed by our quality guarantee.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">MAGARI CENTER</div>
+                <p>Kenya's trusted dealership for quality new and used vehicles. Located in Eldoret, serving the wider Rift Valley region.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Vehicles</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="finance.html">Finance</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>Eldoret, Kenya</p>
+                <p>+254 793 547 661</p>
+                <p>+254 783 592 430</p>
+                <p>Chat on WhatsApp</p>
+            </div>
+            <div class="footer-col">
+                <h4>Working Hours</h4>
+                <p>Monday - Friday</p>
+                <p><strong>8:00 AM – 6:00 PM</strong></p>
+                <p>Saturday</p>
+                <p><strong>8:00 AM – 4:00 PM</strong></p>
+                <p>Sunday</p>
+                <p><strong>Closed</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Magari Center Eldoret.</p>
+        </div>
+    </footer>
+
+    <script>
+        fetch('api/track-visit.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'page=home'
+        });
+    </script>
+
+    <script src="js/cars.js"></script>
+    <script src="js/featured.js"></script>
+    <script src="js/recommended.js"></script>
+
+    <script>
+        // Hero carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".hero-slide");
+        const dots = document.querySelectorAll(".dot");
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove("active"));
+            dots.forEach(d => d.classList.remove("active"));
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add("active");
+            dots[currentSlide].classList.add("active");
+        }
+
+        function goToSlide(index) { showSlide(index); }
+
+        setInterval(() => { showSlide(currentSlide + 1); }, 4000);
+
+        // Mobile menu
+        function toggleMenu() {
+            const nav = document.getElementById('nav-links');
+            const btn = document.getElementById('hamburger');
+            nav.classList.toggle('open');
+            btn.classList.toggle('open');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-links').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('open');
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            const nav = document.getElementById('nav-links');
+            const btn = document.getElementById('hamburger');
+            if (nav && nav.classList.contains('open')) {
+                if (!nav.contains(e.target) && !btn.contains(e.target)) {
+                    nav.classList.remove('open');
+                    btn.classList.remove('open');
+                }
+            }
+        });
+    </script>
+    <script src="js/user-nav.js"></script>
+    <script src="js/test-drive.js"></script>
+</body>
+
+</html>

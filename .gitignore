@@ -1,0 +1,7 @@
+includes/db.php
+includes/config.php
+api/cars.json
+generate-password.php
+newpass.php
+.vscode/
+*.log

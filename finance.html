@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Magari Center Eldoret — Kenya's trusted dealership for quality new and used vehicles. Browse our inventory of SUVs, sedans and pickups.">
+    <meta name="keywords" content="cars for sale Eldoret, used cars Kenya, Toyota Harrier, Land Cruiser, car dealership Eldoret">
+    <meta name="author" content="Magari Center Eldoret">
+
+    <!-- Open Graph for WhatsApp/Facebook sharing -->
+    <meta property="og:title" content="Magari Center Eldoret — Quality Vehicles">
+    <meta property="og:description" content="Kenya's trusted dealership for quality new and used vehicles in Eldoret.">
+    <meta property="og:image" content="images/magaricenter.jpeg">
+    <meta property="og:type" content="website">
+
+    <title>Finance - Magari Center</title>
+
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="css/finance.css" as="style">
+    <link rel="stylesheet" href="css/finance.css">
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="images/logo.jpeg" alt="Magari Center Logo">
+            MAGARI CENTER
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="inventory.html">Vehicles</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="finance.html">Finance</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="finance-wrapper">
+
+        <!-- LEFT: Calculator -->
+        <div class="calculator-box">
+            <h2>Loan Calculator</h2>
+            <p class="calc-subtitle">Enter your details below to estimate your monthly payments</p>
+
+            <div class="calc-form">
+                <div class="calc-group">
+                    <label>Vehicle Price (Ksh)</label>
+                    <input type="number" id="vehicle-price" placeholder="e.g. 3500000"
+                        oninput="calculateLoan()">
+                </div>
+
+                <div class="calc-group">
+                    <label>Down Payment (Ksh)</label>
+                    <input type="number" id="down-payment" placeholder="e.g. 700000"
+                        oninput="calculateLoan()">
+                    <span class="calc-hint" id="deposit-percent"></span>
+                </div>
+
+                <div class="calc-group">
+                    <label>Loan Term</label>
+                    <div class="term-buttons">
+                        <button class="term-btn active" onclick="setTerm(12, this)">12 Months</button>
+                        <button class="term-btn" onclick="setTerm(24, this)">24 Months</button>
+                        <button class="term-btn" onclick="setTerm(36, this)">36 Months</button>
+                        <button class="term-btn" onclick="setTerm(48, this)">48 Months</button>
+                        <button class="term-btn" onclick="setTerm(60, this)">60 Months</button>
+                    </div>
+                </div>
+
+                <div class="calc-group">
+                    <label for="interest-rate">Interest Rate (% per year)</label>
+                    <input type="number" id="interest-rate" value="14" step="0.5"
+                        oninput="calculateLoan()">
+                    <span class="calc-hint">Typical bank rate in Kenya: 12% – 18%</span>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="calc-results" id="calc-results">
+                <div class="result-card highlight">
+                    <span class="result-label">Monthly Payment</span>
+                    <span class="result-value" id="monthly-payment">Ksh 0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Loan Amount</span>
+                    <span class="result-value" id="loan-amount">Ksh 0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Total Interest</span>
+                    <span class="result-value" id="total-interest">Ksh 0</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Total Repayment</span>
+                    <span class="result-value" id="total-repayment">Ksh 0</span>
+                </div>
+            </div>
+
+            <a href="https://wa.me/254793547661?text=Hello%20Magari%20Center%2C%20I%20would%20like%20to%20discuss%20vehicle%20financing%20options"
+               target="_blank" rel="noopener noreferrer" class="calc-whatsapp-btn">
+                 WhatsApp
+            </a>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="finance-info">
+
+            <div class="finance-info-card">
+                <h3>How It Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div>
+                            <strong>Choose Your Vehicle</strong>
+                            <p>Browse our inventory and select the car you want to finance.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div>
+                            <strong>Calculate Your Budget</strong>
+                            <p>Use our calculator to find a monthly repayment you are comfortable with.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div>
+                            <strong>Apply for Financing</strong>
+                            <p>Contact us and we connect you with our banking and SACCO partners.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div>
+                            <strong>Drive Your Car</strong>
+                            <p>Get approved, complete paperwork, and drive off the same day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="finance-info-card">
+                <h3>Requirements</h3>
+                <ul class="req-list">
+                    <li>1. National ID or Passport</li>
+                    <li>2. KRA PIN Certificate</li>
+                    <li>3. Business permit (self-employed)</li>
+                    <li>4. Minimum 20% deposit</li>
+                </ul>
+            </div>
+
+            <div class="finance-info-card partners">
+                <h3> Our Finance Partners</h3>
+                <p>We work with leading banks and financial institutions across Kenya to get you the best rates:</p>
+                <div class="partner-tags">
+                    <span>KCB Bank</span>
+                    <span>Equity Bank</span>
+                    <span>Co-operative Bank</span>
+                    <span>NCBA</span>
+                    <span>Stanbic Bank</span>
+                    <span>Stima SACCO</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="finance-faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4>What is the minimum deposit required?</h4>
+                <p>Most banks require a minimum deposit of 20% of the vehicle price. However, some SACCOs and institutions may offer lower deposit options depending on your credit history.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How long does approval take?</h4>
+                <p>Loan approval typically takes between 24 to 72 hours once all required documents are submitted. We work with our partners to fast-track your application.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Can I finance a used car?</h4>
+                <p>Yes. Most of our financing partners finance both new and used vehicles. The age of the vehicle and its condition may affect the interest rate and loan term offered.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Is insurance included in the loan?</h4>
+                <p>Comprehensive insurance is typically required by lenders and can be included in the loan amount. We can help you source competitive insurance quotes alongside your vehicle purchase.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Can I pay off the loan early?</h4>
+                <p>Yes, most banks allow early repayment. However, some institutions charge an early settlement fee. We advise you to confirm this with your lender before signing.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Do I need a guarantor?</h4>
+                <p>Requirements vary by lender. Some banks require a guarantor for certain loan amounts or for applicants without a strong credit history. Our team will guide you through the process.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">MAGARI CENTER</div>
+                <p>Kenya's trusted dealership for quality new and used vehicles. Located in Eldoret, serving the wider Rift Valley region.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventory.html">Vehicles</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="finance.html">Finance</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>Eldoret, Kenya</p>
+                <p>+254 793 547 661</p>
+                <p>+254 783 592 430</p>
+                <p>Chat on WhatsApp</p>
+            </div>
+            <div class="footer-col">
+                <h4>Working Hours</h4>
+                <p>Monday - Friday</p>
+                <p><strong>8:00 AM – 6:00 PM</strong></p>
+                <p>Saturday</p>
+                <p><strong>8:00 AM – 4:00 PM</strong></p>
+                <p>Sunday</p>
+                <p><strong>Closed</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Magari Center Eldoret.</p>
+        </div>
+    </footer>
+    <script>
+    fetch('api/track-visit.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'page=finance'
+    });
+</script>
+
+    <script>
+        let loanTerm = 12;
+
+        function setTerm(months, btn) {
+            loanTerm = months;
+            document.querySelectorAll(".term-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            calculateLoan();
+        }
+
+        function formatKsh(amount) {
+            return "Ksh " + Math.round(amount).toLocaleString("en-KE");
+        }
+
+        function calculateLoan() {
+            const price = parseFloat(document.getElementById("vehicle-price").value) || 0;
+            const deposit = parseFloat(document.getElementById("down-payment").value) || 0;
+            const annualRate = parseFloat(document.getElementById("interest-rate").value) || 14;
+
+            const loanAmount = price - deposit;
+            const monthlyRate = annualRate / 100 / 12;
+            const n = loanTerm;
+
+            let monthly = 0;
+            if (loanAmount > 0 && monthlyRate > 0) {
+                monthly = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, n)) /
+                    (Math.pow(1 + monthlyRate, n) - 1);
+            }
+
+            const totalRepayment = monthly * n;
+            const totalInterest = totalRepayment - loanAmount;
+
+            // Deposit percentage
+            const depositPercent = price > 0 ? ((deposit / price) * 100).toFixed(1) : 0;
+            document.getElementById("deposit-percent").textContent =
+                price > 0 ? `${depositPercent}% of vehicle price` : "";
+
+            document.getElementById("monthly-payment").textContent = formatKsh(monthly);
+            document.getElementById("loan-amount").textContent = formatKsh(loanAmount);
+            document.getElementById("total-interest").textContent = formatKsh(totalInterest);
+            document.getElementById("total-repayment").textContent = formatKsh(totalRepayment);
+        }
+    </script>
+    <script>
+    function toggleMenu() {
+        const nav = document.getElementById('nav-links');
+        const btn = document.getElementById('hamburger');
+        nav.classList.toggle('open');
+        btn.classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('nav-links').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('nav-links');
+        const btn = document.getElementById('hamburger');
+        if (nav && nav.classList.contains('open')) {
+            if (!nav.contains(e.target) && !btn.contains(e.target)) {
+                nav.classList.remove('open');
+                btn.classList.remove('open');
+            }
+        }
+    });
+</script>
+<script src="js/user-nav.js"></script>
+</body>
+
+</html>
